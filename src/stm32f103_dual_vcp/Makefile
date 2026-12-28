@@ -35,8 +35,28 @@ BUILD_DIR = build
 # source
 ######################################
 # C sources
+C_SOURCES_NOTUSED =  \
+Core/Src/main.c \
+Core/Src/stm32f1xx_it.c \
+Core/Src/stm32f1xx_hal_msp.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c \
+Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c \
+Core/Src/system_stm32f1xx.c  
 
 
+#system_stm32f10x.c \
+system_stm32f10x.c 
 
 C_SOURCES_my_gcc_test =  \
 system_stm32f1xx.c \
@@ -64,9 +84,15 @@ usb_sil.c
 
 
 
+# ASM sources
+ASM_SOURCES =  \
+startup_stm32f103xb.s
+
 
 
 C_SOURCES =  \
+./Src/MotorMove.c  \
+./Src/IOCmd.c  \
 ./Src/usbd_desc.c \
 ./Src/usbd_conf.c \
 ./Src/usbd_cdc_if.c \
@@ -94,10 +120,15 @@ C_SOURCES =  \
 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c \
 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c \
 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c  \
+./Src/adc_main.c \
+./avislab_Example_ADC/main.c \
+./avislab_Example_ADC/stm_lib/src/misc.c \
+./avislab_Example_ADC/stm_lib/src/stm32f10x_adc.c \
+./avislab_Example_ADC/stm_lib/src/stm32f10x_gpio.c \
+./avislab_Example_ADC/stm_lib/src/stm32f10x_rcc.c \
+./avislab_Example_ADC/stm_lib/src/stm32f10x_usart.c \
 
 
-
-PP=./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c \
 
 #######################################
 # binaries
@@ -234,7 +265,7 @@ $(BUILD_DIR):
 # clean up
 #######################################
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -r $(BUILD_DIR)
   
 #######################################
 # dependencies
