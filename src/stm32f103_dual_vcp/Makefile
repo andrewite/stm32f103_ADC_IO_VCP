@@ -234,7 +234,7 @@ $(BUILD_DIR):
 # clean up
 #######################################
 clean:
-	-del /q $(BUILD_DIR)
+	rm -rf $(BUILD_DIR)
   
 #######################################
 # dependencies

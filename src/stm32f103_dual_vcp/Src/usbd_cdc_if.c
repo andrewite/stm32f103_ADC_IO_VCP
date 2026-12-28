@@ -52,7 +52,6 @@
 
 /* USER CODE BEGIN INCLUDE */
 #include "main.h"
-#include "SEGGER_RTT.h"
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
